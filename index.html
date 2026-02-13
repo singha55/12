@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>My Valentine, Ahlea ❤️</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400;600;700&display=swap" rel="stylesheet">
+
+<style>
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: 'Dancing Script', cursive;
+  overflow: hidden;
+  text-align: center;
+  background: linear-gradient(135deg, #3b0a24, #6a0f3b, #a01452);
+  background-size: 300% 300%;
+  animation: gradientFlow 10s ease infinite;
+}
+
+@keyframes gradientFlow {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+.bg-photo {
+  position: fixed;
+  inset: 0;
+  background: url("26934.jpg") center / cover no-repeat;
+  filter: blur(7px) brightness(0.7);
+  transform: scale(1.1);
+}
+
+.overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(255, 182, 193, 0.15);
+  z-index: 1;
+}
+
+.content {
+  position: relative;
+  z-index: 5;
+  padding: 40px 30px;
+  margin: 60px auto;
+  width: min(420px, 90%);
+  border-radius: 30px;
+  background: rgba(255,255,255,0.08);
+  backdrop-filter: blur(14px);
+  box-shadow: 0 10px 40px rgba(0,0,0,0.15);
+  color: #ffe4f1;
+}
+
+h1 { color: #ffd6e7; font-size: 38px; }
+
+.her-photo {
+  width: 240px;
+  height: 240px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 6px solid rgba(255,255,255,0.7);
+  box-shadow: 0 0 35px rgba(255,182,193,0.8);
+  margin-bottom: 20px;
+  cursor: pointer;
+}
+
+.btn { margin: 12px; cursor: pointer; border: none; font-family: inherit; }
+
+.heart-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin: 20px 0;
+}
+
+/* Stable romantic button */
+.heart-btn {
+  padding: 14px 28px;
+  font-size: 22px;
+  font-weight: 700;
+  color: #fff;
+  background: linear-gradient(135deg, #ff5a7d, #ff1e5d);
+  border-radius: 50px;
+  cursor: pointer;
+  box-shadow: 0 6px 20px rgba(255, 92, 150, 0.6);
+  transition: background 0.3s, box-shadow 0.3s;
+}
+
+.heart-btn:hover {
+  background: linear-gradient(135deg, #ff91b3, #ff1e5d);
+  box-shadow: 0 8px 22px rgba(255, 92, 150, 0.8);
+}
+
+.heart-btn:active {
+  transform: scale(0.96);
+}
+
+.no {
+  padding: 12px 26px;
+  border-radius: 999px;
+  background: rgba(255,255,255,0.3);
+  color: #ffd6e7;
+}
+
+#answer {
+  margin: 20px auto;
+  font-size: 22px;
+  color: #ffd6e7;
+  max-width: 90%;
+  min-height: 60px;
+}
+
+.popup-bg {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.55);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  z-index: 15;
+}
+
+.popup {
+  background: linear-gradient(135deg, #3b0a24, #6a0f3b);
+  padding: 32px;
+  border-radius: 28px;
+  width: 320px;
+  text-align: center;
+  color: #ffd6e7;
+}
+
+.close-btn {
+  margin-top: 15px;
+  background: #ff2e75;
+  padding: 10px 22px;
+  border-radius: 25px;
+  color: white;
+  border: none;
+}
+</style>
+</head>
+
+<body>
+
+<!-- BACKGROUND MUSIC -->
+<audio id="loveSong" src="song.mp3" loop></audio>
+
+<div class="bg-photo"></div>
+<div class="overlay"></div>
+
+<div class="content">
+  <img src="26934.jpg" class="her-photo" onclick="photoSurprise()">
+
+  <h1>Happy Valentine’s Day, Ahlea ❤️</h1>
+  <p>You are my today, my tomorrow, and every heartbeat in between.</p>
+  <p>Forever yours — Sun</p>
+
+  <p id="answer"></p>
+
+  <div class="heart-container">
+    <button class="btn heart-btn" onclick="vibrate([80,40,80]); acceptLove()">Accept My Heart ❤️</button>
+  </div>
+
+  <button class="btn no" onmouseover="runAway(this)">No</button>
+</div>
+
+<div class="popup-bg" id="popup">
+  <div class="popup">
+    <h2>My Promises To You ❤️</h2>
+    <div id="promiseList"></div>
+    <button class="close-btn" onclick="closePopup()">Close</button>
+  </div>
+</div>
+
+<script>
+const answer = document.getElementById("answer");
+const popup = document.getElementById("popup");
+const promiseList = document.getElementById("promiseList");
+const herPhoto = document.querySelector(".her-photo");
+const bgMusic = document.getElementById("loveSong");
+
+const photoArray = [
+  "26934.jpg",
+  "26935.jpg",
+  "26936.jpg",
+  "26937.jpg",
+  "26938.jpg",
+  "26939.jpg",
+  "26940.jpg"
+];
+
+const photoMessages = [
+"You are the most beautiful part of my life ❤️",
+"My favorite place in the world is beside you",
+"Every photo of you is my new favorite memory",
+"You make my world softer and brighter",
+"I fall in love with you again and again",
+"My heart feels at home when I see you",
+"You are my always and forever 💖"
+];
+
+let currentPhoto = 0;
+
+const promises = [
+"My forever hug whenever you need comfort 🤗",
+"A gentle forehead kiss to protect your heart 💋",
+"A promise to love you more with every day ❤️",
+"A hand to hold through every moment of life",
+"A heart that belongs only to you",
+"My endless love — today, tomorrow, always 💖"
+];
+
+const loveMessage =
+"On this Valentine’s Day, I want you to know my heart chose you and it keeps choosing you every single day.";
+
+function vibrate(pattern=[60]){
+  if(navigator.vibrate) navigator.vibrate(pattern);
+}
+
+function acceptLove() {
+  vibrate([100,50,100,50,200]);
+  popup.style.display = "flex";
+  showPromises();
+  typeMessage(loveMessage);
+}
+
+function photoSurprise() {
+  vibrate(50);
+
+  // change photo
+  currentPhoto = (currentPhoto + 1) % photoArray.length;
+  herPhoto.src = photoArray[currentPhoto];
+  typeMessage(photoMessages[currentPhoto]);
+
+  // play background music on first click
+  if (bgMusic && bgMusic.paused) {
+    bgMusic.volume = 0.6;
+    bgMusic.play().catch(() => {});
+  }
+}
+
+function typeMessage(text){
+  answer.textContent="";
+  let i=0;
+  function typing(){
+    if(i<text.length){
+      answer.textContent+=text.charAt(i);
+      i++;
+      setTimeout(typing,40);
+    }
+  }
+  typing();
+}
+
+function showPromises(){
+  promiseList.innerHTML="";
+  promises.forEach((text,index)=>{
+    setTimeout(()=>{
+      const line=document.createElement("div");
+      line.textContent=text;
+      promiseList.appendChild(line);
+    }, index*700);
+  });
+}
+
+function closePopup(){ popup.style.display="none"; }
+
+function runAway(btn){
+  btn.style.position="absolute";
+  btn.style.left=Math.random()*(window.innerWidth-140)+"px";
+  btn.style.top=Math.random()*(window.innerHeight-100)+"px";
+}
+</script>
+</body>
+</html>
